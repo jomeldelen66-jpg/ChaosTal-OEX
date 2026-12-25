@@ -1068,7 +1068,7 @@ int negamax(Board& b, int depth, int alpha, int beta, int ply, SearchStats& stat
         } else {
             // Late Move Reductions (LMR) - conservative so we don't prune creative sacrifices!
             int reduction = 0;
-            if (depth >= 3 && legalMoves >= 5 && !inChk && !m.captured() && !m.promoted()) {
+            if (depth >= 3 && legalMoves >= 5 && !inChk && !b.inCheck(b.side) && !m.captured() && !m.promoted()) {
                 reduction = 1 + (legalMoves >= 12 ? 1 : 0);
             }
             score = -negamax(b, depth - 1 - reduction, -alpha - 1, -alpha, ply + 1, stats, true);
